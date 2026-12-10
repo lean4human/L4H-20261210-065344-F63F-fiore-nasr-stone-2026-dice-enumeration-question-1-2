@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes one die and one face. Empty dice collections and dice with no faces fall outside the paper’s stated setting.",
+      "clause": "domain-and-dice",
+      "conclusion": "The question asks for the number of collections at each parameter pair, so the universal target states equality with a specified count.",
+      "definitions": "The first parameter counts the dice in the collection. The second gives the number of faces of every die, including the standard dice.",
+      "dependencies": "Question 1.2 and Definition 2.1 identify the parameters. The count in Question 1.1 and the factors x in Sections 4–6 support unordered dice and positive labels.",
+      "hypotheses": "Both natural parameters must be positive. Positive integral labels and arbitrary label repetitions are part of the stated relabeling convention.",
+      "nonvacuity": "For each positive pair, the multiset of n copies of the standard m-sided die meets the frequency requirement and gives an admissible collection.",
+      "quantifiers": "The target universally quantifies over both numbers of dice and numbers of faces, in that order, and covers every positive pair.",
+      "scope_and_credit": "Fiore, Nasr, and Stone state the question on page 1 and identify Gallian and Rusin as earlier researchers. The universal scope comes from Question 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree bound includes the leading coefficient and index zero. Evaluation at one with positive m excludes the zero polynomial.",
+      "clause": "die-polynomial",
+      "conclusion": "The die predicate implements the stated nonnegative integral polynomial encoding and the exact size and label restrictions.",
+      "definitions": "The coefficient at a positive exponent is the number of faces with that label. Evaluation at one adds the face multiplicities and the constant coefficient is zero.",
+      "dependencies": "Section 3 on page 4 supplies the coefficient and evaluation interpretation. Its displayed reformulation leaves the zero constant term implicit in the positive label convention.",
+      "hypotheses": "Every die has exactly m faces, all labels are positive integers and repeated labels correspond to coefficients greater than one.",
+      "nonvacuity": "The standard polynomial has coefficient one at each exponent from one through m and satisfies the die predicate for every positive m.",
+      "quantifiers": "The die condition applies to every polynomial occurrence. It imposes nonnegativity at all indices up to the degree, with zero coefficients beyond the degree.",
+      "scope_and_credit": "The paper gives the polynomial model for the die data. The frozen manuscript makes the positive-label convention explicit using Question 1.1 and Sections 4–6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is one, product equality fixes the only die to the standard polynomial. When m is one, sum and positivity fix every die to the label one.",
+      "clause": "frequency-multiset",
+      "conclusion": "The product of the relabeled die polynomials equals the nth power of the standard die polynomial, which means equality of all sum frequencies.",
+      "definitions": "Multiset of integer polynomials records the dice up to permutation, while the coefficient encoding records each die up to permutation of its faces.",
+      "dependencies": "Section 3 explains that the coefficient of the product counts the face choices with that sum. Polynomial product is commutative, so the equality descends to multisets.",
+      "hypotheses": "Every member has m faces and positive labels. The standard polynomial uses the range from zero through m minus one with exponent shifted by one.",
+      "nonvacuity": "The standard multiset satisfies product equality. The fixed total degree of the product and the bound m on the coefficients make the collection set finite.",
+      "quantifiers": "The multiset has cardinality n, counting repeated dice. The die predicate holds for every member and polynomial equality enforces matching at every sum.",
+      "scope_and_credit": "Question 1.1 counts the Sicherman pair once and Section 3 supplies the general product criterion. Remark 3.1 allows variable face counts for Question 1.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m equal to one the divisor subtype is empty, there is one empty vector and its factor polynomial is x. A zero exponent contributes the unit factor.",
+      "clause": "cyclotomic-factor-vectors",
+      "conclusion": "The standard product assigns total multiplicity n to x and each cyclotomic factor. In a matching product, each of the n positive-label dice must contribute one factor x.",
+      "definitions": "The divisor subtype erases one from the positive divisors. Fin of n plus one supplies the inclusive exponent bound. The polynomial is over the integers.",
+      "dependencies": "Equation (3.3) on page 5, the factor Phi_1(x) = x minus one and unique factorization with distinct monic cyclotomic polynomials support the encoding. The monic product and positive leading coefficients fix the units.",
+      "hypotheses": "The standard frequency polynomial uses the same m and n as the dice collection. Each admissible die has a zero constant coefficient and a positive evaluation at one.",
+      "nonvacuity": "For positive m the vector with all entries one is available when n is positive and gives the standard die. For an empty index type this is the empty vector.",
+      "quantifiers": "For each positive m and n, the vector is a function on every divisor of m greater than one, with integer values from zero through n.",
+      "scope_and_credit": "Section 3 provides the cyclotomic factorization. The bounded vector notation and its use as a counting index are part of the registered Lean formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients and repeated face labels are allowed. For m equal to one the empty vector passes because its polynomial is x.",
+      "clause": "candidate-filter",
+      "conclusion": "A vector passes the filter exactly when its polynomial encodes an allowed individual die. The product condition is enforced when selecting multiplicities of candidates.",
+      "definitions": "The finite candidate set consists of vectors whose corresponding polynomials have nonnegative integer coefficients and evaluation m at one.",
+      "dependencies": "The filter depends on factorPolynomial and isDie. Distinct vectors give distinct products by uniqueness of monic irreducible cyclotomic factors.",
+      "hypotheses": "Each factor polynomial already contains x, so the zero constant term required by the Lean filter follows from its defining expression.",
+      "nonvacuity": "The vector for the standard die passes the filter for every positive n and m, covering the empty divisor case through the same definition.",
+      "quantifiers": "The finite filter checks each available exponent vector and applies the same die predicate for the chosen number m of faces.",
+      "scope_and_credit": "Section 3 supplies the two coefficient and evaluation tests and the factorization background. The finite filter is a formalization of those tests.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero exponents leave the associated variable absent and the weight is still multiplied by y. If m is one, the only weight is y.",
+      "clause": "monomial-weight",
+      "conclusion": "The monomial has degree one in y and degree a(d) in z_d. Its kth power tracks k occurrences of that single candidate die.",
+      "definitions": "The variable named none in Option represents y, and each variable named some d represents its own z_d. The coefficient ring for the weights is the naturals.",
+      "dependencies": "Additivity of monomial exponents under multiplication implements both the collection size and the total exponents in the cyclotomic product.",
+      "hypotheses": "Each exponent comes from its bounded vector and contributes its actual natural value. The variables commute in the multivariate polynomial ring.",
+      "nonvacuity": "Every admissible vector yields a monomial with coefficient one, including the standard vector and the empty vector when m is one.",
+      "quantifiers": "There is one weight for each candidate vector, with one degree contribution for every divisor index and a separate contribution for each chosen die.",
+      "scope_and_credit": "The multivariate weight is part of the portal formulation. The paper’s Section 3 uses the single variable x for the sum frequency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m equal to one the divisor product is empty and the coefficient of y to the nth power in the single truncated series is one. For n equal to one the sole valid multiset contains the standard die.",
+      "clause": "exact-coefficient",
+      "conclusion": "The selected coefficient counts each admissible multiplicity assignment once. Such assignments correspond to multisets of n dice with total exponent n at every divisor, giving the stated equality.",
+      "definitions": "The coefficient index records degree n at y and at every z_d using finitely supported exponents. The left side is the cardinality of the subtype of valid multisets.",
+      "dependencies": "The correspondence uses both directions of the unique cyclotomic factor assignment, and the product of truncated series counts choices without ordering repetitions.",
+      "hypotheses": "The coefficient calculations use natural numbers, so different multiplicity choices contribute additively. Cardinality n ensures that a candidate’s multiplicity cannot exceed n.",
+      "nonvacuity": "Choosing the standard die n times supplies the requested degree vector, and the finite candidate set with bounded multiplicities makes the counted cardinality finite.",
+      "quantifiers": "The generating product has one factor for every candidate. Within that factor, its multiplicity ranges from zero through n inclusive. Equality holds for all positive n and m.",
+      "scope_and_credit": "The coefficient equality is the registered formulation of the count asked for in Question 1.2. The cited partial results concern restricted sizes and do not supply this full equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "835159f53afb77874d051be471eb07b34d9a76cf0cd733e19e2fcc6b5ecaf6bc",
+  "repository": "lean4human/L4H-20261210-065344-F63F-fiore-nasr-stone-2026-dice-enumeration-question-1-2",
+  "reviewer_operation": "site-review-Ul_ykAQzB9MO2juy4b8dV64eYRvK0s-lmBnyKPked8o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 1.2 on page 1 is the general count for n dice retaining m faces each. The opening of Section 3 gives the product condition, the evaluation at one and the meaning of nonnegative integral coefficients. Question 1.1 and the factor x in Sections 4–6 justify interpreting the collections as unordered multisets of positive-label dice. The frozen statement fixes a coefficient expression for this count using Equation (3.3), with separate variables for the number of dice and each cyclotomic factor. The two directions of correspondence require admissible dice to have the specified bounded factor vectors and admissible multiplicities to recover the standard frequency product. The seven clauses cover both directions, the full positive domain, the finiteness of the count and the attribution of the original question and of the chosen expression.",
+  "source_digest": "3a4bec3522551e0f0744d7163d18f9e179164eb2bd2c8141abd736d95fdc38b9",
+  "target_id": "proposition"
+}
