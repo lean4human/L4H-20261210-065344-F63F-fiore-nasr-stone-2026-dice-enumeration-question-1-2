@@ -24,6 +24,30 @@
           "value": "该计数衡量有多少种面数固定的骰子多重集，与相应的标准骰子具有完全相同的点数和频数。系数公式同时记录骰子枚数和各分圆因子的重数。"
         }
       },
+      "review": {
+        "boundary_cases": "One die is forced to be the standard die, and one face gives the empty divisor index and the sole relabeling with label one on every die. The target assumes both dimensions positive.",
+        "correspondence": {
+          "conclusion": "The exact cardinality of these multisets equals the coefficient at degree n both in the variable for the number of dice and in each cyclotomic variable.",
+          "correspondence": "The frozen product equality is the Section 3 frequency condition. The coefficient records the number of realizable multiplicity assignments to allowed exponent vectors, using Equation (3.3) on page 5.",
+          "definitions": "A die is represented by a polynomial whose coefficients count labels. Unordered collections are finite multisets. The candidate vectors encode monic factors indexed by positive divisors exceeding one.",
+          "hypotheses": "Every positive natural n and m is covered. Each die has m faces and positive integral labels that may repeat. The explicit positivity convention follows Question 1.1 and the die polynomials in Sections 4–6.",
+          "reviewer": "site-review-Ul_ykAQzB9MO2juy4b8dV64eYRvK0s-lmBnyKPked8o",
+          "scope": "This is the general same-size count. Question 1.3 specializes the possible sizes, and Questions 1.4 and 1.5 concern existence with potentially different face counts.",
+          "source_statement": "Question 1.2 on page 1 asks for the number of same-size relabelings that preserve sum frequencies. Section 3 on page 4 gives the polynomial product formulation."
+        },
+        "dependencies": "Use the frequency polynomial encoding, the divisor factorization in Equation (3.3), uniqueness of monic cyclotomic factors and the multiplicity interpretation of the finite product of geometric sums.",
+        "domains": "The dimensions are positive naturals, die polynomials are integral and the multivariate counting polynomial has natural coefficients. The variable indices are one for the dice count and one per divisor greater than one.",
+        "evidence": {
+          "audit_sha256": "a95ccb05d5959dc86f0f31d69f67d013bb212c0659b54be206b1c952661adaf1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "835159f53afb77874d051be471eb07b34d9a76cf0cd733e19e2fcc6b5ecaf6bc"
+        },
+        "nonvacuity": "The standard dice supply an admissible collection for every positive pair. The standard factor vector is a candidate and taking it n times gives the requested monomial degree.",
+        "preparer": "site-publication-9682b223ef840b8750a4ac7cdfd20b655da49674",
+        "reviewer": "site-review-Ul_ykAQzB9MO2juy4b8dV64eYRvK0s-lmBnyKPked8o",
+        "source_sha256": "3a4bec3522551e0f0744d7163d18f9e179164eb2bd2c8141abd736d95fdc38b9",
+        "target_digest": "89e0415d58b73b0e51f8dd03db75bbd20a9390089fb9cda81bfc16c4ed366917"
+      },
       "source": {
         "authors": [
           "Evelyn Fiore",
@@ -36,7 +60,7 @@
         "revision": "9682b223ef840b8750a4ac7cdfd20b655da49674",
         "sha256": "3a4bec3522551e0f0744d7163d18f9e179164eb2bd2c8141abd736d95fdc38b9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89e0415d58b73b0e51f8dd03db75bbd20a9390089fb9cda81bfc16c4ed366917"
     }
   }
