@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n,m$, start with $n$ standard $m$-sided dice, each with labels $1,\\ldots,m$. How many relabelings of these $n$ dice preserve the number of face choices giving each sum? Labels are positive integers and may repeat. Count each multiset of dice once, with each die specified by the multiplicity of each label.",
+      "id": "domain-and-dice",
+      "lean_fragment": "∀ n m : ℕ, 0 < n → 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, let $C(n,m)$ count multisets $\\{P_1,\\ldots,P_n\\}$ of polynomials in $\\mathbb{Z}_{\\ge 0}[x]$ with $P_i(0)=0$, $P_i(1)=m$ for every $i$, and",
+      "id": "die-polynomial",
+      "lean_fragment": "def SameSizeDiceEnumeration.isDie (m : ℕ) (p : Polynomial ℤ) : Prop :=\n  p.coeff 0 = 0 ∧ p.eval 1 = (m : ℤ) ∧\n    ∀ i : Fin (p.natDegree + 1), 0 ≤ p.coeff i.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, let $C(n,m)$ count multisets $\\{P_1,\\ldots,P_n\\}$ of polynomials in $\\mathbb{Z}_{\\ge 0}[x]$ with $P_i(0)=0$, $P_i(1)=m$ for every $i$, and\n$$\n\\prod_{i=1}^n P_i(x)=(x+x^2+\\cdots+x^m)^n.\n$$",
+      "id": "frequency-multiset",
+      "lean_fragment": "def SameSizeDiceEnumeration.isRelabeling (n m : ℕ) (dice : Multiset (Polynomial ℤ)) : Prop :=\n  dice.card = n ∧\n    (∀ p ∈ dice, SameSizeDiceEnumeration.isDie m p) ∧\n    dice.prod = SameSizeDiceEnumeration.standard m ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $D_m=\\{d>1:d\\mid m\\}$ and let $\\Phi_d$ denote the $d$th cyclotomic polynomial. For each $a\\colon D_m\\to\\{0,\\ldots,n\\}$, define $P_a(x)=x\\prod_{d\\in D_m}\\Phi_d(x)^{a(d)}$.",
+      "id": "cyclotomic-factor-vectors",
+      "lean_fragment": "abbrev SameSizeDiceEnumeration.Divisor (m : ℕ) := ↥(m.divisors.erase 1)\n\n/-- The exponent vector specifies the cyclotomic factors of a single die. -/\nnoncomputable def SameSizeDiceEnumeration.factorPolynomial {m n : ℕ}\n    (a : SameSizeDiceEnumeration.Divisor m → Fin (n + 1)) : Polynomial ℤ :=\n  Polynomial.X * ∏ d : SameSizeDiceEnumeration.Divisor m,\n    (Polynomial.cyclotomic d.val ℤ) ^ (a d).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_{n,m}$ consist of the vectors $a$ for which $P_a$ has nonnegative coefficients and $P_a(1)=m$.",
+      "id": "candidate-filter",
+      "lean_fragment": "  let candidates :=\n    Finset.univ.filter (fun a : SameSizeDiceEnumeration.Divisor m → Fin (n + 1) =>\n      SameSizeDiceEnumeration.isDie m (SameSizeDiceEnumeration.factorPolynomial a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $W_a=y\\prod_{d\\in D_m} z_d^{a(d)}$ in commuting indeterminates $y$ and $z_d$.",
+      "id": "monomial-weight",
+      "lean_fragment": "  let weight (a : SameSizeDiceEnumeration.Divisor m → Fin (n + 1)) :\n      MvPolynomial (Option (SameSizeDiceEnumeration.Divisor m)) ℕ :=\n    MvPolynomial.X none *\n      ∏ d : SameSizeDiceEnumeration.Divisor m, MvPolynomial.X (some d) ^ (a d).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC(n,m)=\\left[y^n\\prod_{d\\in D_m}z_d^n\\right]\n  \\prod_{a\\in A_{n,m}}\\left(\\sum_{k=0}^n W_a^k\\right).\n$$\nThe bracket extracts the coefficient of the indicated monomial.",
+      "id": "exact-coefficient",
+      "lean_fragment": "  let generating := ∏ a ∈ candidates, ∑ k ∈ Finset.range (n + 1), weight a ^ k\n  let degree : Option (SameSizeDiceEnumeration.Divisor m) →₀ ℕ :=\n    Finsupp.single none n +\n      ∑ d : SameSizeDiceEnumeration.Divisor m, Finsupp.single (some d) n\n  exact MvPolynomial.coeff degree generating\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, 0 < n → 0 < m →\n    Nat.card {dice : Multiset (Polynomial ℤ) // SameSizeDiceEnumeration.isRelabeling n m dice} =\n      SameSizeDiceEnumeration.coefficientCount n m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9682b223ef840b8750a4ac7cdfd20b655da49674",
+  "reading": {
+    "en": {
+      "contribution": "The Lean formulation records the number of dice and the total multiplicity of each cyclotomic factor as separate exponents in a multivariate coefficient.",
+      "credit": "Fiore, Nasr, and Stone restate the enumeration in Question 1.2 and describe the polynomial model in Section 3. They credit Gallian and Rusin for earlier work and restricted-size results.",
+      "motivation": "Count how many unordered collections of equally sized dice give every sum with exactly the same frequency as standard dice.",
+      "statement": "For positive integers $n,m$, start with $n$ standard $m$-sided dice, each with labels $1,\\ldots,m$. How many relabelings of these $n$ dice preserve the number of face choices giving each sum? Labels are positive integers and may repeat. Count each multiset of dice once, with each die specified by the multiplicity of each label.\n\nEquivalently, let $C(n,m)$ count multisets $\\{P_1,\\ldots,P_n\\}$ of polynomials in $\\mathbb{Z}_{\\ge 0}[x]$ with $P_i(0)=0$, $P_i(1)=m$ for every $i$, and\n$$\n\\prod_{i=1}^n P_i(x)=(x+x^2+\\cdots+x^m)^n.\n$$\nThe Lean target asks for the following exact count using the cyclotomic factorization in §3. Put $D_m=\\{d>1:d\\mid m\\}$ and let $\\Phi_d$ denote the $d$th cyclotomic polynomial. For each $a\\colon D_m\\to\\{0,\\ldots,n\\}$, define $P_a(x)=x\\prod_{d\\in D_m}\\Phi_d(x)^{a(d)}$. Let $A_{n,m}$ consist of the vectors $a$ for which $P_a$ has nonnegative coefficients and $P_a(1)=m$. Set $W_a=y\\prod_{d\\in D_m} z_d^{a(d)}$ in commuting indeterminates $y$ and $z_d$. Establish the coefficient formula\n$$\nC(n,m)=\\left[y^n\\prod_{d\\in D_m}z_d^n\\right]\n  \\prod_{a\\in A_{n,m}}\\left(\\sum_{k=0}^n W_a^k\\right).\n$$\nThe bracket extracts the coefficient of the indicated monomial.",
+      "title": "Counting same-size dice relabelings in Fiore–Nasr–Stone Question 1.2"
+    },
+    "zh": {
+      "contribution": "Lean 目标把骰子枚数和各分圆因子的总重数分别记录为多元多项式的指数，再提取对应的系数。",
+      "credit": "Fiore、Nasr 与 Stone 在问题 1.2 重述这一计数问题，并在第 3 节给出多项式模型。论文将早期研究及若干限定面数的结果归于 Gallian 与 Rusin。",
+      "motivation": "计算有多少个同面数骰子的无序多重集，使各点数和的出现频数与标准骰子完全相同。",
+      "statement": "设 $n,m$ 为正整数。有 $n$ 枚标准的 $m$ 面骰子，每枚骰子的各面依次标为 $1,\\ldots,m$。有多少种重标记方式，使每个点数和对应的掷骰结果数都保持不变？标签为正整数，可以重复。每枚骰子由各标签的出现次数确定，每个骰子多重集只计一次。\n\n等价地，令 $C(n,m)$ 为满足下列条件的多项式多重集 $\\{P_1,\\ldots,P_n\\}$ 的数目。各 $P_i$ 属于 $\\mathbb{Z}_{\\ge 0}[x]$，且 $P_i(0)=0$、$P_i(1)=m$，并且\n$$\n\\prod_{i=1}^n P_i(x)=(x+x^2+\\cdots+x^m)^n.\n$$\nLean 目标依据第 3 节的分圆因式分解，要求给出如下精确计数。令 $D_m=\\{d>1:d\\mid m\\}$，以 $\\Phi_d$ 表示第 $d$ 个分圆多项式。对每个 $a\\colon D_m\\to\\{0,\\ldots,n\\}$，定义 $P_a(x)=x\\prod_{d\\in D_m}\\Phi_d(x)^{a(d)}$。令 $A_{n,m}$ 为所有使 $P_a$ 的系数非负且 $P_a(1)=m$ 的向量 $a$ 所成的集合。取可交换的不定元 $y$ 与 $z_d$，记 $W_a=y\\prod_{d\\in D_m} z_d^{a(d)}$。证明系数公式\n$$\nC(n,m)=\\left[y^n\\prod_{d\\in D_m}z_d^n\\right]\n  \\prod_{a\\in A_{n,m}}\\left(\\sum_{k=0}^n W_a^k\\right).\n$$\n方括号表示提取指定单项式的系数。",
+      "title": "Fiore–Nasr–Stone 问题 1.2：同面数骰子的重标记计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065344-F63F-fiore-nasr-stone-2026-dice-enumeration-question-1-2",
+  "review_scope": {
+    "boundary_cases": "One die is forced to be the standard die, and one face gives the empty divisor index and the sole relabeling with label one on every die. The target assumes both dimensions positive.",
+    "correspondence": {
+      "conclusion": "The exact cardinality of these multisets equals the coefficient at degree n both in the variable for the number of dice and in each cyclotomic variable.",
+      "correspondence": "The frozen product equality is the Section 3 frequency condition. The coefficient records the number of realizable multiplicity assignments to allowed exponent vectors, using Equation (3.3) on page 5.",
+      "definitions": "A die is represented by a polynomial whose coefficients count labels. Unordered collections are finite multisets. The candidate vectors encode monic factors indexed by positive divisors exceeding one.",
+      "hypotheses": "Every positive natural n and m is covered. Each die has m faces and positive integral labels that may repeat. The explicit positivity convention follows Question 1.1 and the die polynomials in Sections 4–6.",
+      "reviewer": "site-review-Ul_ykAQzB9MO2juy4b8dV64eYRvK0s-lmBnyKPked8o",
+      "scope": "This is the general same-size count. Question 1.3 specializes the possible sizes, and Questions 1.4 and 1.5 concern existence with potentially different face counts.",
+      "source_statement": "Question 1.2 on page 1 asks for the number of same-size relabelings that preserve sum frequencies. Section 3 on page 4 gives the polynomial product formulation."
+    },
+    "dependencies": "Use the frequency polynomial encoding, the divisor factorization in Equation (3.3), uniqueness of monic cyclotomic factors and the multiplicity interpretation of the finite product of geometric sums.",
+    "domains": "The dimensions are positive naturals, die polynomials are integral and the multivariate counting polynomial has natural coefficients. The variable indices are one for the dice count and one per divisor greater than one.",
+    "nonvacuity": "The standard dice supply an admissible collection for every positive pair. The standard factor vector is a candidate and taking it n times gives the requested monomial degree.",
+    "preparer": "site-publication-9682b223ef840b8750a4ac7cdfd20b655da49674",
+    "reviewer": "site-review-Ul_ykAQzB9MO2juy4b8dV64eYRvK0s-lmBnyKPked8o",
+    "source_sha256": "3a4bec3522551e0f0744d7163d18f9e179164eb2bd2c8141abd736d95fdc38b9",
+    "target_digest": "89e0415d58b73b0e51f8dd03db75bbd20a9390089fb9cda81bfc16c4ed366917"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Evelyn Fiore",
+      "George D. Nasr",
+      "Cooper Stone"
+    ],
+    "locator": "Question 1.2, p. 1, and its generating-function reformulation in §3, p. 4. The cyclotomic identities used in the target are in §3, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Fiore, Nasr, and Stone state Question 1.2 in this form and credit earlier work to J. A. Gallian and D. J. Rusin. Their discussion on p. 1 cites Gallian–Rusin, Theorem 2, for the three possible individual dice when $m$ is a product of two primes, allowing equality, and reports results for prime powers. The multivariate coefficient expression is the formulation of the Lean target based on §3.",
+    "revision": "9682b223ef840b8750a4ac7cdfd20b655da49674",
+    "sha256": "3a4bec3522551e0f0744d7163d18f9e179164eb2bd2c8141abd736d95fdc38b9"
+  },
+  "source_digest": "3a4bec3522551e0f0744d7163d18f9e179164eb2bd2c8141abd736d95fdc38b9",
+  "sources": {
+    "README.md": {
+      "sha256": "3a4bec3522551e0f0744d7163d18f9e179164eb2bd2c8141abd736d95fdc38b9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A die of size m with positive integer labels, encoded by its face multiplicities. -/\ndef SameSizeDiceEnumeration.isDie (m : ℕ) (p : Polynomial ℤ) : Prop :=\n  p.coeff 0 = 0 ∧ p.eval 1 = (m : ℤ) ∧\n    ∀ i : Fin (p.natDegree + 1), 0 ≤ p.coeff i.val\n\n/-- The outcomes of one standard m-sided die have labels 1 through m. -/\nnoncomputable def SameSizeDiceEnumeration.standard (m : ℕ) : Polynomial ℤ :=\n  ∑ i ∈ Finset.range m, (Polynomial.X : Polynomial ℤ) ^ (i + 1)\n\n/-- A multiset forgets the order of the dice and retains repeated dice. -/\ndef SameSizeDiceEnumeration.isRelabeling (n m : ℕ) (dice : Multiset (Polynomial ℤ)) : Prop :=\n  dice.card = n ∧\n    (∀ p ∈ dice, SameSizeDiceEnumeration.isDie m p) ∧\n    dice.prod = SameSizeDiceEnumeration.standard m ^ n\n\nabbrev SameSizeDiceEnumeration.Divisor (m : ℕ) := ↥(m.divisors.erase 1)\n\n/-- The exponent vector specifies the cyclotomic factors of a single die. -/\nnoncomputable def SameSizeDiceEnumeration.factorPolynomial {m n : ℕ}\n    (a : SameSizeDiceEnumeration.Divisor m → Fin (n + 1)) : Polynomial ℤ :=\n  Polynomial.X * ∏ d : SameSizeDiceEnumeration.Divisor m,\n    (Polynomial.cyclotomic d.val ℤ) ^ (a d).val\n\n/-- The coefficient of y^n with exponent n in each cyclotomic variable. -/\nnoncomputable def SameSizeDiceEnumeration.coefficientCount (n m : ℕ) : ℕ := by\n  classical\n  let candidates :=\n    Finset.univ.filter (fun a : SameSizeDiceEnumeration.Divisor m → Fin (n + 1) =>\n      SameSizeDiceEnumeration.isDie m (SameSizeDiceEnumeration.factorPolynomial a))\n  let weight (a : SameSizeDiceEnumeration.Divisor m → Fin (n + 1)) :\n      MvPolynomial (Option (SameSizeDiceEnumeration.Divisor m)) ℕ :=\n    MvPolynomial.X none *\n      ∏ d : SameSizeDiceEnumeration.Divisor m, MvPolynomial.X (some d) ^ (a d).val\n  let generating := ∏ a ∈ candidates, ∑ k ∈ Finset.range (n + 1), weight a ^ k\n  let degree : Option (SameSizeDiceEnumeration.Divisor m) →₀ ℕ :=\n    Finsupp.single none n +\n      ∑ d : SameSizeDiceEnumeration.Divisor m, Finsupp.single (some d) n\n  exact MvPolynomial.coeff degree generating\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, 0 < n → 0 < m →\n    Nat.card {dice : Multiset (Polynomial ℤ) // SameSizeDiceEnumeration.isRelabeling n m dice} =\n      SameSizeDiceEnumeration.coefficientCount n m\n",
+    "state": "preparing",
+    "target_digest": "89e0415d58b73b0e51f8dd03db75bbd20a9390089fb9cda81bfc16c4ed366917"
+  },
+  "target_id": "proposition"
+}
