@@ -33,11 +33,11 @@
         "locator": "Question 1.2, p. 1, and its generating-function reformulation in §3, p. 4. The cyclotomic identities used in the target are in §3, p. 5.",
         "path": "README.md",
         "prior_credit": "Fiore, Nasr, and Stone state Question 1.2 in this form and credit earlier work to J. A. Gallian and D. J. Rusin. Their discussion on p. 1 cites Gallian–Rusin, Theorem 2, for the three possible individual dice when $m$ is a product of two primes, allowing equality, and reports results for prime powers. The multivariate coefficient expression is the formulation of the Lean target based on §3.",
-        "revision": "9682b223ef840b8750a4ac7cdfd20b655da49674",
-        "sha256": "3a4bec3522551e0f0744d7163d18f9e179164eb2bd2c8141abd736d95fdc38b9"
+        "revision": "249bc2a2a2aeb9c3ae3955374ce00b61af8e2e30",
+        "sha256": "da10dfe0e941bb43718fd5e653112a826d903642e8475bef958ed102709a3eaf"
       },
       "state": "preparing",
-      "target_digest": "89e0415d58b73b0e51f8dd03db75bbd20a9390089fb9cda81bfc16c4ed366917"
+      "target_digest": "6ea2f075bfed6fcff696aabbb171e6b4c88c59e8a18b802ba1ac0474554a7ac3"
     }
   }
 }
