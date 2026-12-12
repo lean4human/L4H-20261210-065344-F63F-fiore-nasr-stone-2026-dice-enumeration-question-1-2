@@ -39,7 +39,7 @@ noncomputable def SameSizeDiceEnumeration.coefficientCount (n m : ℕ) : ℕ := 
   let degree : Option (SameSizeDiceEnumeration.Divisor m) →₀ ℕ :=
     Finsupp.single none n +
       ∑ d : SameSizeDiceEnumeration.Divisor m, Finsupp.single (some d) n
-  exact MvPolynomial.coeff degree generating
+  exact (show AddMonoidAlgebra ℕ _ from generating).coeff degree
 
 def wishpool_target_prop : Prop :=
   ∀ n m : ℕ, 0 < n → 0 < m →

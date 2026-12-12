@@ -23,6 +23,31 @@ Evelyn Fiore, George D. Nasr, and Cooper Stone, Dice Relabeling Using Square-Sid
 
 The integers $n,m$ are positive. All dice have $m$ faces with positive integer labels, and repeated labels are allowed. A relabeling is an unordered multiset of dice, with each die specified by its face-label multiplicities. These conventions follow the count of two in Question 1.1 and the factor $x$ on each die in §§4–6.
 
+## Source attribution
+
+Authors: Evelyn Fiore, George D. Nasr, Cooper Stone
+
+Location: Question 1.2, p. 1, and its generating-function reformulation in §3, p. 4. The cyclotomic identities used in the target are in §3, p. 5.
+
+Fiore, Nasr, and Stone state Question 1.2 in this form and credit earlier work to J. A. Gallian and D. J. Rusin. Their discussion on p. 1 cites Gallian–Rusin, Theorem 2, for the three possible individual dice when $m$ is a product of two primes, allowing equality, and reports results for prime powers. The multivariate coefficient expression is the formulation of the Lean target based on §3.
+
+Previous manuscript commit: `9682b223ef840b8750a4ac7cdfd20b655da49674`
+
+## 中文题面
+
+设 $n,m$ 为正整数。有 $n$ 枚标准的 $m$ 面骰子，每枚骰子的各面依次标为 $1,\ldots,m$。有多少种重标记方式，使每个点数和对应的掷骰结果数都保持不变？标签为正整数，可以重复。每枚骰子由各标签的出现次数确定，每个骰子多重集只计一次。
+
+等价地，令 $C(n,m)$ 为满足下列条件的多项式多重集 $\{P_1,\ldots,P_n\}$ 的数目。各 $P_i$ 属于 $\mathbb{Z}_{\ge 0}[x]$，且 $P_i(0)=0$、$P_i(1)=m$，并且
+$$
+\prod_{i=1}^n P_i(x)=(x+x^2+\cdots+x^m)^n.
+$$
+Lean 目标依据第 3 节的分圆因式分解，要求给出如下精确计数。令 $D_m=\{d>1:d\mid m\}$，以 $\Phi_d$ 表示第 $d$ 个分圆多项式。对每个 $a\colon D_m\to\{0,\ldots,n\}$，定义 $P_a(x)=x\prod_{d\in D_m}\Phi_d(x)^{a(d)}$。令 $A_{n,m}$ 为所有使 $P_a$ 的系数非负且 $P_a(1)=m$ 的向量 $a$ 所成的集合。取可交换的不定元 $y$ 与 $z_d$，记 $W_a=y\prod_{d\in D_m} z_d^{a(d)}$。证明系数公式
+$$
+C(n,m)=\left[y^n\prod_{d\in D_m}z_d^n\right]
+  \prod_{a\in A_{n,m}}\left(\sum_{k=0}^n W_a^k\right).
+$$
+方括号表示提取指定单项式的系数。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
