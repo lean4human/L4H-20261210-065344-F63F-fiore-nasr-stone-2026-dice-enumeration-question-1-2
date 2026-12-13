@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 与 m=1 均在量化范围内。m=1 时面数和正标签要求仍有实际内容。",
+      "clause": "positive-parameters",
+      "conclusion": "在该参数范围内结论是一个统一的精确计数等式，每个输入各自确定所计的重标记数。",
+      "definitions": "n 是骰子枚数，m 是每枚骰子的面数。标准骰子的 m 个面分别标为从 1 到 m 的整数。",
+      "dependencies": "固定目标第 45 行使用 ℕ 的严格序，论文第 2 节定义 2.1 给出标准骰子和面数的含义。",
+      "hypotheses": "量词后的 0 < n 和 0 < m 正好表示冻结稿所述的正整数范围。",
+      "nonvacuity": "例如 n=m=1 满足两项正性要求，一枚标为 1 的骰子确实达到规定的频数。",
+      "quantifiers": "目标对所有自然数 n、m 量化，再分别引入严格正性条件。对应第 1 页问题 1.2 的任意骰子枚数和面数。",
+      "scope_and_credit": "这是 Fiore、Nasr 与 Stone 在问题 1.2 陈述的同面数参数范围。一面骰子满足题面明确写出的正性要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 时单枚有效骰子的多项式形如 x 的正整数次幂。常数系数约束依然排除标签零。",
+      "clause": "positive-label-multiplicities",
+      "conclusion": "有效骰子与满足 isDie 的多项式一一对应。大于 1 的系数表示一个标签在多个面上出现。",
+      "definitions": "coeff j 是整数标签 j 的出现次数。coeff 0 = 0 排除零标签，自然数指数和非负系数组合编码正整数标签。",
+      "dependencies": "使用固定目标第 6–8 行的整系数多项式取系数、求值和次数。第 4 页第 3 节定义了系数的骰面含义。",
+      "hypotheses": "eval 1 = m 约束系数总和恰为 m。次数界外的系数均为零，因此有限域上的非负检查覆盖所有系数。",
+      "nonvacuity": "标准多项式的常数项为零，从 1 到 m 的各项系数为 1，代入 1 得到 m。",
+      "quantifiers": "对每枚骰子的多项式分别约束各系数，Fin (p.natDegree + 1) 枚举从零到自然次数的所有指标。",
+      "scope_and_credit": "第 1 页问题 1.1 的 Sicherman 例子直接展示重复标签。正标签沿用同页示例及第 4 节两枚骰子都带 x 的约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时产品就是一枚骰子的多项式，符合条件者唯一。m=1 时总和必须为 n，n 个正整数加数都只能是 1。",
+      "clause": "unordered-frequency-count",
+      "conclusion": "dice.prod 的第 j 项系数是和为 j 的逐骰面选择数。将它与 standard m ^ n 比较，等价于保持全部频数。",
+      "definitions": "Multiset 保留每种骰子的重数，丢弃各枚骰子的次序。standard m 的指数从 1 到 m，系数各为 1。",
+      "dependencies": "由第 4 页第 3 节的频数多项式解释和多项式相乘时的系数卷积得到，Lean 对应第 11–18 行。",
+      "hypotheses": "dice.card = n 固定骰子枚数。成员条件要求每枚都有 m 个面，且标签都为正整数并允许重复。",
+      "nonvacuity": "标准多项式自身重复 n 次形成一个满足条件的多重集。Sicherman 对也在 n=2、m=6 时得到原文的另一解。",
+      "quantifiers": "每个 n 元多重集都按相同条件筛选，且所有成员都通过 isDie。多项式等式同时约束每一个点数和。",
+      "scope_and_credit": "第 1 页问题 1.1 将 Sicherman 一对计一次，支持无序多重集计法。第 4 页备注 3.1 将面数可变的另一问区分开。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 时只有空向量，其空积为 1，使 factorPolynomial 等于 X。没有 Φ₁ 坐标，因它已由几何和消去。",
+      "clause": "cyclotomic-candidates",
+      "conclusion": "每个真实解中的骰子恰有一重 X。唯一分解给出每个分圆因子的指数，且由整个产品的重数 n 约束在指定区间。",
+      "definitions": "m.divisors.erase 1 给出 D_m。factorPolynomial 在 Φ_d 的相应幂乘积前乘 X，candidates 用 isDie 过滤。",
+      "dependencies": "第 3 节第 4 页说明不可约分圆因子，第 5 页公式 (3.3) 给出分解。正首项系数和首一标准产品消去单位歧义。",
+      "hypotheses": "m>0 保证有限的正约数索引。每个候选要求各系数非负且在 1 处取值 m，前置 X 保证零常数项。",
+      "nonvacuity": "全 1 向量的多项式就是标准骰子，故过滤后的集合非空。约数索引为空时，该向量自然是唯一的空向量。",
+      "quantifiers": "对每个大于 1 的 m 的约数 d，向量 a 独立选取从 0 到 n 的指数，再由候选过滤条件逐向量判定。",
+      "scope_and_credit": "分圆分解与频数多项式来自论文第 3 节，给所有正 n、m 使用统一有界向量索引是冻结题面的计数构造。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 时只保留 y 的坐标，生成式是 1+y+⋯+y^n，抽取 y^n 的系数得到 1。",
+      "clause": "coefficient-extraction",
+      "conclusion": "生成多项式每次选择 k 贡献系数为 1 的单项式。投影先接生成多项式，再用有限支撑系数映射在 degree 处取 ℕ 值。",
+      "definitions": "Option 的 none 表示 y，some d 表示 z_d。degree 的类型是 Option D_m →₀ ℕ。generating 的类型是 MvPolynomial (Option D_m) ℕ。",
+      "dependencies": "MvPolynomialBasic.lean 第 80–81 行把 MvPolynomial σ R 定义为 AddMonoidAlgebra R (σ →₀ ℕ)。MonoidAlgebraDefs.lean 第 64–69 行给出先接代数元素的 coeff 投影，返回 M →₀ R。由 generating 推出 M = Option D_m →₀ ℕ。",
+      "hypotheses": "k≤n 来自所计多重集总大小 n。变量指标互不相同，于是 Finsupp.single 的和正确指定各坐标。",
+      "nonvacuity": "从标准骰子对应因子取 n 次幂并从其余因子取零次幂，就有一项贡献给 degree。",
+      "quantifiers": "每个合法 a 的因子包含从 0 到 n 的所有重数 k。degree 对每个约数变量和总数变量都设为指数 n。",
+      "scope_and_credit": "多元系数表达取自冻结题面依据第 3 节构造的计数式。第 42 行的显式 AddMonoidAlgebra 类型标注只负责选择固定数学库的系数投影。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时只能选择一次全 1 向量，计数为 1。m=1 时只能选择 n 次唯一空向量，计数也为 1。",
+      "clause": "exact-cardinality",
+      "conclusion": "由双方互逆的构造得到精确等式。一次展开选择对应一个多重集，同一目标单项式收到的不同选择按自然数相加。",
+      "definitions": "Nat.card 对满足 isRelabeling 的多重集子类型取基数。右边是所有使总枚数及各分圆总重数都为 n 的重数选择数。",
+      "dependencies": "使用第 3 节的分圆分解及因子唯一性，再用多项式乘法把各次选择的指数相加。有限候选支持自然数基数。",
+      "hypotheses": "固定的面数、正标签和每个和的频数保证每枚骰子来自唯一合法向量。合法向量和重数范围都有限。",
+      "nonvacuity": "n=2、m=6 的合法向量由 Φ₆ 的指数 0、1、2 区分。取两个 1 或取 0 与 2 就得到计数 2。",
+      "quantifiers": "每组正参数给出同一个待证等式的一个实例。两侧按同一 n、m 构造多重集和多元生成多项式。",
+      "scope_and_credit": "原文问题 1.2 提供精确计数所要回答的问题。第 3 节提供普通频数多项式及其因式分解，多元系数答案由冻结目标明确提出。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9cf8b410c7c2976bbd74c085afd8180583f63167de5ebf0206bd74e32a26a6d0",
+  "repository": "lean4human/L4H-20261210-065344-F63F-fiore-nasr-stone-2026-dice-enumeration-question-1-2",
+  "reviewer_operation": "site-review-V_vl7QEe3b8kIgBSqZWza21CW6u5MGmNEdqwUauoK4U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 1 页问题 1.1 的标准骰子与 Sicherman 骰子只计两种，且例中同一标签可重现。这确定了问题 1.2 的无序计数惯例。第 4 页第 3 节列出的多项式条件省略常数项为零的明文，第 1 页的标签和第 6 页第 4 节为每枚骰子保留因子 x 的构造支持正标签约定。若把零也当作标签，n=2、m=6 时可将一枚标准骰子的标签全部减 1、另一枚全部加 1，使和的频数保持原样，却会与问题 1.1 的计数相抵触。按该约定，每次选择一个面都给乘积贡献一项，故比较每个系数等价于保持所有和的频数。由第 5 页公式 (3.3) 除去 Φ₁=x−1，标准骰子是 x 乘以其余分圆因子各一次。分圆因子互异、首一、不可约且在零处非零。乘积中 x 的总重数为 n，每枚骰子至少含一个 x，因此每枚恰含一个。各骰子的首项系数为正整数，且它们的乘积为 1，所以每个首项系数为 1。唯一分解给出各骰子的唯一指数向量，每个坐标至多 n。反之，任选被过滤条件保留的向量并为每个向量任选重数，目标系数要求重数总和为 n 且各分圆重数之和均为 n。由此恰好重构所有解，保留重复骰子且每个多重集只计一次。有穷性也由该有限向量重数空间直接给出。第 1 页 n=2、m=6 的例子可独立复算。Φ₂(1)=2、Φ₃(1)=3、Φ₆(1)=1，故只允许 a₂=a₃=1，且 a₆=0、1、2 三种多项式均合法，给出的标签依次为 1、2、2、3、3、4，标准的 1 至 6，以及 1、3、4、5、6、8。满足 a₆ 总和为 2 的无序选择恰是两枚标准骰子或 a₆ 分别为 0 和 2 的一对。两版 Lean 逐字节比较只有第 42 行一处替换。旧式 MvPolynomial.coeff degree generating 使用固定声明未提供的名称，沿用了 MvPolynomialBasic.lean 第 51 行文档概要的指数在先写法。固定结构的投影取生成多项式在先，返回有限支撑映射，再在 degree 处取自然数值，因此这是系数接口的修正。冻结 SHA-256 与 context.json 一致，admin.json 的 Lean 输入与冻结目标逐字节一致。用固定 KaTeX 0.19.1 核对了英中题面与假设各 28 个公式，均成功渲染。同一管理快照还有一项引用元数据展示问题。admin.json 的 content.references[0]、[1]、[3] 的 locator 及对应的 translations.zh.locator 均含公式，和 ProblemReferenceInput 的纯文本要求不符。保存的 preview.references 也省去了这三条的位置文字，论文页码链接和冻结稿定位齐全。",
+  "source_digest": "da10dfe0e941bb43718fd5e653112a826d903642e8475bef958ed102709a3eaf",
+  "target_id": "proposition"
+}
