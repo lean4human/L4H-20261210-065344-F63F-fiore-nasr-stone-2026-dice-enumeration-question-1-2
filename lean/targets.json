@@ -24,6 +24,30 @@
           "value": "该计数衡量有多少种面数固定的骰子多重集，与相应的标准骰子具有完全相同的点数和频数。系数公式同时记录骰子枚数和各分圆因子的重数。"
         }
       },
+      "review": {
+        "boundary_cases": "m=1 时 D_m 为空，唯一的向量对应 x，生成多项式是从 y 的零次幂到 n 次幂的和，目标系数为 1。n=1 时乘积条件直接固定唯一的标准骰子。n=0 和 m=0 由正性前提排除。",
+        "correspondence": {
+          "conclusion": "满足条件的骰子多重集的自然数基数等于生成多项式在 y 和每个分圆变量上指数均为 n 的那个单项式的系数。",
+          "correspondence": "从骰子多重集取每种唯一分圆指数向量的出现次数，即得到展开中贡献目标单项式的一组选择。从任何这样的选择复制各向量对应的骰子，就恢复唯一的多重集。",
+          "definitions": "单枚骰子由各正整数标签的出现次数确定，重标记后得到的是骰子多重集。用 x 记录点数，用 y 记录骰子枚数，用每个 z_d 记录相应分圆因子的总重数。",
+          "hypotheses": "枚数 n 和面数 m 取任意正整数。每枚骰子有 m 个面且允许重复标签，整个多重集有 n 枚骰子。固定题面保留了所有点数和的频数这一要求。",
+          "reviewer": "site-review-V_vl7QEe3b8kIgBSqZWza21CW6u5MGmNEdqwUauoK4U",
+          "scope": "核对固定修订的中英题面、Lean 目标和论文归属。骰子的多项式表示和乘积约束来自论文第 3 节，冻结目标进一步给出明确的精确系数表达。Lean 类型核对依据固定源码。",
+          "source_statement": "固定论文 arXiv:2606.20311v1 第 1 页问题 1.2 询问保持所有点数和频数的同面数骰子重标记数。第 4 页第 3 节开头给出频数多项式和因式分解的对应，第 5 页公式 (3.3) 给出分圆因子的分解。"
+        },
+        "dependencies": "使用第 3 节的频数多项式和公式 (3.3)，以及整数多项式的唯一分解与分圆多项式不可约性。固定 MvPolynomialBasic.lean 第 80–81、124–125 和 229–231 行与 MonoidAlgebraDefs.lean 第 64–69 行确定变量、乘法及系数类型。",
+        "domains": "Lean 使用 ℕ 表示 n、m 和计数，使用 Polynomial ℤ 表示带逐项非负约束的骰子多项式。变量指标是 Option D_m，指数空间是到 ℕ 的有限支撑映射，生成多项式系数是 ℕ。",
+        "evidence": {
+          "audit_sha256": "5d364c4293e39a3314845ef8be47cc3a392e7cbf81471ae021a56f7522b2e414",
+          "owner_pull_request": 2,
+          "proposal_sha256": "9cf8b410c7c2976bbd74c085afd8180583f63167de5ebf0206bd74e32a26a6d0"
+        },
+        "nonvacuity": "任意正参数下，n 枚标准骰子就是一个可行多重集。每个分圆坐标全取 1 的向量对应标准骰子，选择其重数 n 就贡献目标系数。m=1 时同样适用空向量。",
+        "preparer": "site-publication-249bc2a2a2aeb9c3ae3955374ce00b61af8e2e30",
+        "reviewer": "site-review-V_vl7QEe3b8kIgBSqZWza21CW6u5MGmNEdqwUauoK4U",
+        "source_sha256": "da10dfe0e941bb43718fd5e653112a826d903642e8475bef958ed102709a3eaf",
+        "target_digest": "6ea2f075bfed6fcff696aabbb171e6b4c88c59e8a18b802ba1ac0474554a7ac3"
+      },
       "source": {
         "authors": [
           "Evelyn Fiore",
@@ -36,7 +60,7 @@
         "revision": "249bc2a2a2aeb9c3ae3955374ce00b61af8e2e30",
         "sha256": "da10dfe0e941bb43718fd5e653112a826d903642e8475bef958ed102709a3eaf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6ea2f075bfed6fcff696aabbb171e6b4c88c59e8a18b802ba1ac0474554a7ac3"
     }
   }
